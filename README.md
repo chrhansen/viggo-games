@@ -165,4 +165,4 @@ new phone binary or Expo update. Mobile delivery is a separate, explicit EAS ste
 under `@viggo-games/viggo-games`. TestFlight uses the `testflight` update channel;
 public App Store release remains a separate decision after beta testing.
 
-The website's Umami integration in `index.html` tracks pageviews and the `Game Start`/`Game Exit` events. The native app has no analytics.
+The website's Umami integration in `index.html` tracks pageviews and the `Game Start`/`Game Exit` events. The native app uses Expo Update for update delivery, installation counts, and launch-failure diagnostics. See the [iPhone privacy policy](https://viggo.games/privacy/).

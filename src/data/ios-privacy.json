@@ -1,0 +1,22 @@
+{
+  "title": "Viggo Games iPhone privacy policy",
+  "updated": "December 6, 2026",
+  "sections": [
+    {
+      "heading": "Playing the games",
+      "body": "You can play all five games without an account. The games contain no advertising or in-app purchases. We do not track players across apps or websites. These practices apply to adults and children alike."
+    },
+    {
+      "heading": "What stays on your iPhone",
+      "body": "Your chicken’s name and appearance stay in the current game. Torpedo saves your boss count in a file on your iPhone so you can resume a patrol. Deleting the app removes its local save. In Burb, optional tilt steering uses motion readings as you ride. The readings are neither saved nor sent to us. You can steer with the on-screen buttons instead."
+    },
+    {
+      "heading": "How the app checks for updates",
+      "body": "Viggo Games uses Expo to deliver game updates. When the app checks for an update or downloads one, Expo receives a random identifier for this installation, your IP address, and information about the app version and update. Expo uses these records to deliver updates, count installations, and measure update failures. If an update fails to start, the app may send the failed update’s identifier and a short error message. Expo deletes the raw logs containing that message after three days. Expo processes this information for Viggo Games. It does not derive your location or use the information for advertising or tracking across apps. These records are not linked to your identity."
+    },
+    {
+      "heading": "Questions and deletion requests",
+      "body": "You or a parent can email Christian Hansen at christiandanmark@gmail.com with a privacy question or to ask us to delete information you have shared. We use your email address and message to handle your request. Because update records use a random installation identifier, an email address alone cannot identify your installation. Please leave children’s personal details out of your message."
+    }
+  ]
+}
