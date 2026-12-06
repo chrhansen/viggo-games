@@ -341,6 +341,7 @@ function renderAboutBody() {
       <p>${escapeHtml(about.story)}</p>
       <p>${escapeHtml(about.sourceIntro)}</p>
       <p><a href="${escapeAttribute(about.sourceUrl)}">${escapeHtml(about.sourceLabel)}</a></p>
+      <p><a href="/privacy/">iPhone privacy policy</a></p>
       <p><a href="/">Browse all games</a></p>
     </main>
   `;

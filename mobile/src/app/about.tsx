@@ -1,14 +1,17 @@
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, fonts } from '@/constants/theme';
 import about from '../../../src/data/about.json';
+import privacy from '../../../src/data/ios-privacy.json';
 import portrait from '../../../src/assets/viggo-portrait.webp';
 
 export default function AboutScreen() {
   const router = useRouter();
+  const [showPrivacy, setShowPrivacy] = useState(false);
   const back = () => { if (router.canGoBack()) router.back(); else router.replace('/'); };
   return <SafeAreaView style={styles.screen}>
     <StatusBar style="light" />
@@ -21,6 +24,21 @@ export default function AboutScreen() {
         <Image source={portrait} accessibilityLabel={about.portraitAlt} contentFit="cover" style={styles.portrait} />
         <Text style={styles.body}><Text style={styles.brand}>VIGGO.GAMES</Text> {about.intro}</Text>
         <Text style={styles.body}>{about.story}</Text>
+        {Platform.OS === 'ios' && <>
+          <Pressable accessibilityRole="button" accessibilityState={{ expanded: showPrivacy }}
+            onPress={() => setShowPrivacy(!showPrivacy)}
+            style={({ pressed }) => [styles.source, pressed && styles.pressed]}>
+            <Text style={styles.sourceText}>iPhone privacy policy</Text>
+          </Pressable>
+          {showPrivacy && <View>
+            <Text accessibilityRole="header" style={[styles.body, styles.brand]}>{privacy.title}</Text>
+            <Text style={styles.body}>Updated {privacy.updated}</Text>
+            {privacy.sections.map(({ heading, body }) => <View key={heading}>
+              <Text accessibilityRole="header" style={[styles.body, styles.brand]}>{heading}</Text>
+              <Text selectable style={styles.policyText}>{body}</Text>
+            </View>)}
+          </View>}
+        </>}
         <Text style={styles.body}>{about.sourceIntro}</Text>
         <Pressable accessibilityRole="link" accessibilityLabel={about.sourceLabel}
           onPress={() => Linking.openURL(about.sourceUrl)}
@@ -42,6 +60,7 @@ const styles = StyleSheet.create({
   portrait: { width: 128, height: 128, borderRadius: 16, borderWidth: 1, borderColor: colors.line },
   body: { color: colors.foreground, fontFamily: fonts.regular, fontSize: 17, lineHeight: 27, marginTop: 24 },
   brand: { color: colors.yellow, fontFamily: fonts.bold },
+  policyText: { color: colors.foreground, fontFamily: fonts.regular, fontSize: 17, lineHeight: 27, marginTop: 6 },
   source: { minHeight: 48, justifyContent: 'center', marginTop: 16, padding: 16, backgroundColor: colors.surface, borderRadius: 12 },
   sourceText: { color: colors.cyan, fontFamily: fonts.semiBold, fontSize: 14, lineHeight: 22, textDecorationLine: 'underline' },
   pressed: { opacity: 0.7 },

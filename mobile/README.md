@@ -250,11 +250,16 @@ history returns to the arcade after confirmation.
 ## Product constraints
 
 - Phones only for the first release. iPad support is disabled; Android layouts target compact phone screens.
-- Child-directed app: no analytics, advertising, accounts, or data collection. About's GitHub source link opens the phone's browser. Burb requests motion access for landscape steering; readings stay on the device and are not retained. Development clients may request local-network access to reach Metro.
+- Games have no advertising, accounts, or gameplay analytics. Expo Update collects a random installation identifier for update delivery and analytics, and launch-failure diagnostics for app functionality. Burb processes tilt readings on the device. About opens the GitHub source in the phone's browser. Development clients may request local-network access to reach Metro.
 - No WebView. Games must be implemented with React Native and Expo-compatible native libraries.
 - Chicken Hop uses React Native views around the same platform-neutral TypeScript engine as the browser game. It does not reuse the browser Canvas renderer or a WebView.
 
 Any future analytics, third-party SDK, account, communication, or additional external-link feature needs a child-privacy review before implementation.
+
+The iPhone About screen displays the privacy policy offline. Its text comes from
+`../src/data/ios-privacy.json`, which also supplies the public
+[iPhone privacy policy](https://viggo.games/privacy/) used by App Store Connect.
+Apple's privacy label declares Device ID and Crash Data as unlinked and unused for tracking, following [Expo's store disclosure guide](https://docs.expo.dev/eas-update/store-privacy-declarations/).
 
 ## Chicken Hop
 

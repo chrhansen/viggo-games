@@ -21,7 +21,7 @@ describe("about page", () => {
     expect(await screen.findByRole("heading", { name: "About viggo.games" })).toBeInTheDocument();
   });
 
-  it("renders the source link", () => {
+  it("links to the source repository and the iPhone privacy policy", () => {
     render(
       <MemoryRouter initialEntries={["/about/"]}>
         <Routes>
@@ -35,6 +35,7 @@ describe("about page", () => {
       "https://github.com/chrhansen/viggo-games",
     );
     expect(screen.getByText(about.story)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "iPhone privacy policy" })).toHaveAttribute("href", "/privacy/");
     expect(screen.getByText(about.sourceIntro)).toBeInTheDocument();
     expect(screen.getByAltText(about.portraitAlt)).toBeInTheDocument();
   });

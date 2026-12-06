@@ -73,6 +73,9 @@ const About = () => {
           </a>
         </div>
 
+        <p className="mt-8">
+          <a className="text-primary underline" href={withBasePath("/privacy/")}>iPhone privacy policy</a>
+        </p>
         <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mt-16">
           {about.footer}
         </p>
